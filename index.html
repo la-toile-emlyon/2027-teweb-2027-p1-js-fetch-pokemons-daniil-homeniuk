@@ -6,15 +6,41 @@
       <title>Pokedex</title>
       <link rel="icon" type="image/svg+xml" href="favicon.svg">
       <link rel="stylesheet" href="style.css">
+      <script src="storageFunctions.js" defer></script>
       <script src="script.js" defer></script>
    </head>
    <body>
       <h1>Pokedex</h1>
       <main>
          <div class="sort-buttons">
-            <button id="tri-id">Trier par id</button>
+            <button id="tri-id" class="active">Trier par id</button>
             <button id="tri-nom">Trier par nom</button>
             <button id="tri-attaque">Trier par attaque</button>
+            <button id="voir-favoris">Voir les favoris</button>
+            <button id="voir-tous" hidden>Voir tous</button>
+         </div>
+         <div class="filters">
+            <input type="text" id="recherche" placeholder="Rechercher…" aria-label="Rechercher un Pokemon" autocomplete="off">
+            <select id="filtre-type" aria-label="Filtrer par type" autocomplete="off">
+               <option value="">Tous</option>
+               <option value="bug">bug</option>
+               <option value="dragon">dragon</option>
+               <option value="electric">electric</option>
+               <option value="fairy">fairy</option>
+               <option value="fighting">fighting</option>
+               <option value="fire">fire</option>
+               <option value="flying">flying</option>
+               <option value="ghost">ghost</option>
+               <option value="grass">grass</option>
+               <option value="ground">ground</option>
+               <option value="ice">ice</option>
+               <option value="normal">normal</option>
+               <option value="poison">poison</option>
+               <option value="psychic">psychic</option>
+               <option value="rock">rock</option>
+               <option value="steel">steel</option>
+               <option value="water">water</option>
+            </select>
          </div>
          <ul id="pokedex">
          </ul>

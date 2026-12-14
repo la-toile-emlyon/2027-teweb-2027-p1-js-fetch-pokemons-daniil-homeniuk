@@ -38,9 +38,11 @@ fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
 
 function afficherPokemon(pokemon) {
     // 1. Regarde dans la console (F12) ce que contient "pokemon"
+    // console.log(pokemon);
 
 
     // 2. Récupère le conteneur
+    const container = document.getElementById('pokemon-detail');
 
 
     // 3. Écris le HTML du Pokémon dans une variable (interpolation avec ${...}) :
@@ -50,6 +52,21 @@ function afficherPokemon(pokemon) {
     //    Astuce : mets l'image et les <p> dans <div class="detail"> et <div class="detail-info">
     //    (voir le README pour le schéma)
 
-    // 4. Ajoute ce HTML dans le conteneur avec insertAdjacentHTML
+    const html = `
+        <h1>${pokemon.name}</h1>
+        <div class="detail">
+            <img src="${pokemon.image}" alt="${pokemon.name}" class="detail-image">
+            <div class="detail-info">
+                <p>Numéro : ${pokemon.id}</p>
+                <p>Type : ${pokemon.types}</p>
+                <p>Attaque : ${pokemon.attack}</p>
+                <p>Capacité : ${pokemon.ability}</p>
+                <p>Taille : ${pokemon.height} m</p>
+                <p>Poids : ${pokemon.weight} kg</p>
+            </div>
+        </div>
+    `;
 
+    // 4. Ajoute ce HTML dans le conteneur avec insertAdjacentHTML
+    container.insertAdjacentHTML('beforeend', html);
 }
